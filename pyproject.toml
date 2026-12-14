@@ -1,0 +1,41 @@
+[project]
+name = "repsample"
+version = "0.1.0"
+description = "Pick the most representative images of an unlabelled collection with DINOv2 embeddings, GPU clustering and similarity ranking"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "torch>=2.2",
+  "transformers>=4.40",
+  "pillow>=10",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+  "umap-learn>=0.5",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# GPU clustering with RAPIDS (install from the NVIDIA index matching your CUDA version):
+#   pip install --extra-index-url=https://pypi.nvidia.com cuml-cu12
+gpu = ["cupy-cuda12x>=13"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+repsample = "repsample.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/repsample"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI dependencies in defaults
